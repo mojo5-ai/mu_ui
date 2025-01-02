@@ -1,0 +1,34 @@
+2024-11-06 17:34:03,018 - root ( INFO ): 执行函数 wrapper
+2024-11-06 17:34:03,018 - root ( ERROR ): Assertion error before function add: Function add requires a keyword argument 'key'
+2024-11-06 17:34:08,288 - root ( INFO ): 执行函数 wrapper
+2024-11-06 17:34:08,288 - root ( ERROR ): Assertion error before function add: Function add requires a keyword argument 'key'
+2024-11-06 17:35:01,329 - root ( INFO ): 执行函数 add
+2024-11-06 17:35:01,329 - root ( INFO ): 函数 add 执行结果为 3
+2024-11-06 17:35:01,329 - root ( INFO ): 函数 add 用时 0.0000 s2024-11-07 16:31:50,599 - root ( INFO ): 执行函数 add
+2024-11-07 16:31:50,604 - root ( INFO ): 函数 add 执行结果为 3
+2024-11-07 16:31:50,604 - root ( INFO ): 函数 add 用时 0.0049 s
+
+
+2024-12-20 16:42:12,660 - root ( INFO ): 执行函数 add
+2024-12-20 16:42:12,660 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-20 16:42:12,660 - root ( INFO ): 函数 add 用时 0.0000 s
+2024-12-20 16:43:49,260 - root ( INFO ): 执行函数 add
+2024-12-20 16:43:49,260 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-20 16:43:49,260 - root ( INFO ): 函数 add 用时 0.0000 s
+2024-12-20 16:43:57,850 - root ( INFO ): 执行函数 add
+2024-12-20 16:43:57,850 - root ( INFO ): 执行函数 add
+2024-12-20 16:43:57,850 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-20 16:43:57,850 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-20 16:43:57,850 - root ( INFO ): 函数 add 用时 0.0000 s
+2024-12-20 16:44:07,396 - root ( INFO ): 执行函数 add
+2024-12-20 16:44:07,396 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-20 16:45:16,936 - root ( INFO ): 执行函数 add
+2024-12-20 16:45:16,936 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-23 09:34:01,468 - root ( INFO ): 执行函数 add
+2024-12-23 09:34:01,468 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-24 19:00:37,185 - py ( INFO ): this is a test message
+2024-12-25 14:21:03,642 - root ( INFO ): 执行函数 add
+2024-12-25 14:21:03,642 - root ( INFO ): 函数 add 执行结果为 3
+2024-12-25 14:35:21,339 - root ( ERROR ): Assertion error before function add: Function add requires a keyword argument 'key'
+2024-12-25 14:35:31,007 - root ( INFO ): 执行函数 add
+2024-12-25 14:35:31,007 - root ( INFO ): 函数 add 执行结果为 3

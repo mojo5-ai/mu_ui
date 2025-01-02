@@ -1,0 +1,23 @@
+hr_search_success_data:
+  - title: 应聘者存在
+    name: 倪世通
+    email: nst1108@icloud.com
+    phone: 17553021677
+    expected: 已搜索出应聘者
+  - title: 应聘者存在
+    name: 方涵
+    email: m13840215125@163.com
+    phone: 13840215125
+    expected: 已搜索出应聘者
+
+hr_search_false_data:
+  - title: 应聘者不存在
+    name: 倪世通1
+    email: nst1108@icloud.com
+    phone: 17553021677
+    expected: 未搜索出应聘者
+  - title: 应聘者不存在
+    name: 方涵2
+    email: m13840215125@163.com
+    phone: 13840215125
+    expected: 未搜索出应聘者
