@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# 环境变量
+.env
+
+# 输出文件
+output/captcha_images/*
+output/screenshot_images/*
+output/logs/*
+
+# 测试报告
+reports/
+
+# 临时文件
+get-pip.py
+setup.py
+
+# 前端 node_modules
+node_modules/
+front/node_modules/
+front/dist/
+front/**/node_modules/
+front/**/dist/

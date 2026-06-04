@@ -21,8 +21,8 @@ class MySQLConnection:
         self.charset = charset
 
         self.conn = pymysql.connect(host=MYSQL_CONFIG['host'], user=MYSQL_CONFIG['username'],
-                                    password=MYSQL_CONFIG['password'],database=MYSQL_CONFIG['database'],
-                                    port=int(MYSQL_CONFIG['port']),charset=MYSQL_CONFIG['charset'])
+                                    password=MYSQL_CONFIG['password'], database=MYSQL_CONFIG['database'],
+                                    port=int(MYSQL_CONFIG['port']), charset=MYSQL_CONFIG['charset'])
         self.cursor = self.conn.cursor()
 
     def execute_sql(self, sql, params=None):
@@ -89,7 +89,7 @@ if __name__ == "__main__":
                              password=MYSQL_CONFIG['password'], database=MYSQL_CONFIG['database'],
                              port=MYSQL_CONFIG['port'], charset=MYSQL_CONFIG['charset'])
 
-    sql = "SELECT * FROM mu_oms.oms_sys_order AS a WHERE a.channel_order_code = '112-2136449-7970654'"
+    sql = "SELECT * FROM mu_oms.oms_sys_order AS a WHERE a.channel_order_code like '%825%'"
     print(mug_db.execute_sql(sql))
     print(mug_db.fetch_all(sql))
     mug_db.close()

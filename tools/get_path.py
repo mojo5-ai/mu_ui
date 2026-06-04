@@ -58,3 +58,9 @@ if __name__ == '__main__':
     print(get_path())
     print(get_root_path())
     print(os.getcwd().partition("mu_ui"))
+    # import os
+    # _CURRENT_FILE = os.path.abspath(__file__)
+    # _ROOT_DIR = os.path.dirname(os.path.dirname(_CURRENT_FILE))  # mu_ui根目录
+    # _PARENT_DIR = os.path.dirname(_ROOT_DIR)  # 项目根目录
+    # print(_ROOT_DIR)
+    # print(_PARENT_DIR)

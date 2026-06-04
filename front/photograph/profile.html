@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 页面元数据配置 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="关于我 - 摄影师作品集">
+
+    <!-- 页面标题 -->
+    <title>关于我 | 光影画廊</title>
+
+    <!-- 引入字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- 雨滴容器（亮色主题显示） -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar">
+        <!-- 网站Logo -->
+        <a href="index.html" class="logo">光影画廊</a>
+
+        <!-- 导航链接 -->
+        <ul class="nav-links">
+            <li><a href="index.html">作品集</a></li>
+            <li><a href="profile.html" class="active">关于我</a></li>
+        </ul>
+
+        <!-- 主题切换按钮 -->
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+            🌙
+        </button>
+    </nav>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <main class="container">
+        <!-- 页面标题 -->
+        <h1 class="page-title">关于我</h1>
+
+        <!-- ==================== 个人简介区域 ==================== -->
+        <section class="profile-header glass">
+            <!-- 头像 -->
+            <img src="https://picsum.photos/400/400?random=100"
+                 alt="摄影师头像"
+                 class="profile-avatar lazy-image">
+
+            <!-- 个人信息 -->
+            <div class="profile-info">
+                <h1>李明</h1>
+                <p>📷 独立摄影师</p>
+                <p>📍 上海</p>
+                <p>🎂 1995年出生</p>
+                <p class="profile-tagline">"用镜头捕捉生活中的每一个美好瞬间"</p>
+            </div>
+        </section>
+
+        <!-- ==================== 个人简介文字 ==================== -->
+        <section class="glass" style="padding: 2rem; margin: 2rem 0;">
+            <h2 class="section-title">📝 个人简介</h2>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                我是一名专注于城市风光和人文纪实的独立摄影师。从事摄影工作8年有余，
+                足迹遍布中国各大城市，擅长在平凡的场景中发现不平凡的美。
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+                我的作品曾多次发表于《国家地理》、《摄影之友》等专业杂志，
+                并在国内外多个摄影比赛中获得奖项。我相信，每一张照片背后都有一个故事。
+            </p>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+                如果您喜欢我的作品，欢迎与我交流合作。
+            </p>
+        </section>
+
+        <!-- ==================== 历史成就时间线 ==================== -->
+        <section class="achievements-section glass" style="padding: 2rem; margin: 2rem 0;">
+            <h2 class="section-title">🏆 历史成就</h2>
+
+            <div class="timeline">
+                <!-- 成就1 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2024</span>
+                    <h3 class="timeline-title">国家地理摄影大赛金奖</h3>
+                    <p class="timeline-desc">
+                        凭借作品《上海外滩夜景》获得国家地理「城市之光」主题摄影大赛金奖。
+                    </p>
+                </div>
+
+                <!-- 成就2 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2023</span>
+                    <h3 class="timeline-title">出版《镜头下的中国》系列摄影集</h3>
+                    <p class="timeline-desc">
+                        与知名出版社合作，出版个人摄影集，收录了近5年的优秀作品。
+                    </p>
+                </div>
+
+                <!-- 成就3 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2023</span>
+                    <h3 class="timeline-title">佳能影像文化展特邀摄影师</h3>
+                    <p class="timeline-desc">
+                        作为特邀摄影师参加佳能年度影像文化展，展出30幅精选作品。
+                    </p>
+                </div>
+
+                <!-- 成就4 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2022</span>
+                    <h3 class="timeline-title">今日头条年度最佳创作者</h3>
+                    <p class="timeline-desc">
+                        在今日头条平台获得「年度最佳摄影创作者」称号，粉丝突破50万。
+                    </p>
+                </div>
+
+                <!-- 成就5 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2021</span>
+                    <h3 class="timeline-title">平遥国际摄影大展参展</h3>
+                    <p class="timeline-desc">
+                        作品《城市边缘》入选平遥国际摄影大展，获得国内外专业认可。
+                    </p>
+                </div>
+
+                <!-- 成就6 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2020</span>
+                    <h3 class="timeline-title">上海国际摄影艺术节</h3>
+                    <p class="timeline-desc">
+                        首次参加上海国际摄影艺术节，作品《弄堂记忆》受到广泛关注。
+                    </p>
+                </div>
+
+                <!-- 成就7 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2018</span>
+                    <h3 class="timeline-title">开始职业摄影师生涯</h3>
+                    <p class="timeline-desc">
+                        离开互联网公司，全职投入摄影创作，开启职业摄影师之路。
+                    </p>
+                </div>
+
+                <!-- 成就8 -->
+                <div class="timeline-item">
+                    <span class="timeline-year">2016</span>
+                    <h3 class="timeline-title">拿起相机，记录生活</h3>
+                    <p class="timeline-desc">
+                        购入第一台单反相机，开始系统学习摄影，从此一发不可收拾。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 项目概述 ==================== -->
+        <section class="projects-section" style="margin: 2rem 0;">
+            <h2 class="section-title">📁 项目概述</h2>
+
+            <div class="projects-grid">
+                <!-- 项目1 -->
+                <article class="project-card glass">
+                    <h3>🎬 《城市之光》系列</h3>
+                    <p>
+                        历时3年，拍摄中国20个主要城市的夜景，
+                        探索光影与城市建筑的关系，展现都市的另一种美感。
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--accent-mint);">
+                        📸 86幅作品 | 🏙️ 20座城市
+                    </p>
+                </article>
+
+                <!-- 项目2 -->
+                <article class="project-card glass">
+                    <h3>👤 《人间烟火》系列</h3>
+                    <p>
+                        记录各地街头巷尾的人文故事，
+                        捕捉普通人生活中的温情瞬间，展现社会的真实面貌。
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--accent-pink);">
+                        📸 120+幅作品 | 📍 15个城市
+                    </p>
+                </article>
+
+                <!-- 项目3 -->
+                <article class="project-card glass">
+                    <h3>🏛️ 《古建新生》系列</h3>
+                    <p>
+                        用现代摄影技术重新诠释中国传统建筑之美，
+                        对比传统与现代，展现文化的传承与变迁。
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--accent-yellow);">
+                        📸 50幅作品 | 🏯 10个古镇
+                    </p>
+                </article>
+
+                <!-- 项目4 -->
+                <article class="project-card glass">
+                    <h3>🌅 《日出日落》系列</h3>
+                    <p>
+                        追逐光影的极致变化，
+                        在最佳的黄金时刻捕捉大自然最绚烂的色彩。
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--accent-blue);">
+                        📸 200+幅作品 | 🌄 30个地点
+                    </p>
+                </article>
+
+                <!-- 项目5 -->
+                <article class="project-card glass">
+                    <h3>🚶 《一个人的旅途》系列</h3>
+                    <p>
+                        独自旅行中的所见所闻，
+                        用镜头讲述路上的故事，分享旅行中的感悟。
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--accent-purple);">
+                        📸 150+幅作品 | 🌍 10个国家
+                    </p>
+                </article>
+
+                <!-- 项目6 -->
+                <article class="project-card glass">
+                    <h3>☕ 《日常角落》系列</h3>
+                    <p>
+                        关注生活中的微小细节，
+                        在平凡中发现美，用相机记录身边的美好。
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--accent-mint);">
+                        📸 300+幅作品 | 📱 持续更新
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== 统计信息 ==================== -->
+        <section class="stats-section glass" style="padding: 2rem; margin: 2rem 0; text-align: center;">
+            <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;">
+                <div>
+                    <p style="font-size: 3rem; font-weight: 700; color: var(--accent-mint);">500+</p>
+                    <p style="color: var(--text-secondary);">作品数量</p>
+                </div>
+                <div>
+                    <p style="font-size: 3rem; font-weight: 700; color: var(--accent-pink);">8</p>
+                    <p style="color: var(--text-secondary);">从业年限</p>
+                </div>
+                <div>
+                    <p style="font-size: 3rem; font-weight: 700; color: var(--accent-yellow);">50+</p>
+                    <p style="color: var(--text-secondary);">合作客户</p>
+                </div>
+                <div>
+                    <p style="font-size: 3rem; font-weight: 700; color: var(--accent-blue);">20+</p>
+                    <p style="color: var(--text-secondary);">摄影奖项</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 擅长领域 ==================== -->
+        <section class="skills-section glass" style="padding: 2rem; margin: 2rem 0;">
+            <h2 class="section-title">💡 擅长领域</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <span style="padding: 0.8rem 1.5rem; background: var(--bg-glass); border-radius: 25px; border: 1px solid var(--border-color);">
+                    🌃 城市风光
+                </span>
+                <span style="padding: 0.8rem 1.5rem; background: var(--bg-glass); border-radius: 25px; border: 1px solid var(--border-color);">
+                    👥 人文纪实
+                </span>
+                <span style="padding: 0.8rem 1.5rem; background: var(--bg-glass); border-radius: 25px; border: 1px solid var(--border-color);">
+                    🏛️ 建筑摄影
+                </span>
+                <span style="padding: 0.8rem 1.5rem; background: var(--bg-glass); border-radius: 25px; border: 1px solid var(--border-color);">
+                    🌅 风光摄影
+                </span>
+                <span style="padding: 0.8rem 1.5rem; background: var(--bg-glass); border-radius: 25px; border: 1px solid var(--border-color);">
+                    🎭 人像摄影
+                </span>
+                <span style="padding: 0.8rem 1.5rem; background: var(--bg-glass); border-radius: 25px; border: 1px solid var(--border-color);">
+                    🖼️ 后期调色
+                </span>
+            </div>
+        </section>
+
+        <!-- ==================== 联系方式 ==================== -->
+        <section class="contact-section">
+            <h2 class="section-title">📬 联系方式</h2>
+
+            <div class="contact-links">
+                <a href="mailto:photographer@example.com" class="contact-link">
+                    📧 邮箱
+                </a>
+                <a href="https://weibo.com" target="_blank" class="contact-link">
+                    🌐 微博
+                </a>
+                <a href="https://instagram.com" target="_blank" class="contact-link">
+                    📷 Instagram
+                </a>
+                <a href="https://xiaohongshu.com" target="_blank" class="contact-link">
+                    📕 小红书
+                </a>
+                <a href="tel:+8613800000000" class="contact-link">
+                    📱 电话
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+        <p>© 2024 光影画廊 | 用镜头记录美好瞬间</p>
+    </footer>
+
+    <!-- ==================== 脚本文件 ==================== -->
+    <script src="js/rainEffect.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,216 +1,298 @@
+"""
+页面对象基类模块
+
+提供所有页面对象的基类，封装了 Selenium WebDriver 的常用操作。
+遵循 Page Object 设计模式，将页面元素的定位和操作封装在页面类中。
+
+主要功能：
+    - 元素定位（支持 ID、NAME、XPath、CSS 等 8 种定位方式）
+    - 元素操作（点击、输入、获取文本等）
+    - 浏览器操作（前进、后退、刷新、截图等）
+    - 弹框处理（Alert、Confirm、Prompt）
+    - Frame/iframe 切换
+    - 窗口切换
+    - JavaScript 执行
+    - 页面截图
+
+使用示例：
+    class LoginPage(BasePage):
+        # 继承 BasePage 获取所有基础方法
+
+        username_input = ('id', 'username')
+        password_input = ('id', 'password')
+        submit_btn = ('id', 'submit')
+
+        def login(self, username, password):
+            self.input_text(self.username_input, username)
+            self.input_text(self.password_input, password)
+            self.click(self.submit_btn)
+"""
+
 import inspect
 import os.path
 import time
+from typing import Tuple, Optional, List
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common import NoSuchElementException, TimeoutException
 from selenium.webdriver import Keys, ActionChains
+from selenium.webdriver.remote.webelement import WebElement
 
 from common.browser_init import BrowserInit
-from common.paths import *
+from common.paths import SCREENSHOT_DIR
 from tools.logs import logger
 
 
 class BasePage(BrowserInit):
     """
-    继承BrowserInit类，用于初始化浏览器驱动:
-        1. 配置Chrome启动选项
-        2. 指定 Chrome 的二进制文件位置
-        3. 可选配置：
-            - Chrome以无头模式运行
-            - 运行在无沙盒模式
-            - 禁用开发者shm使用
-            - 执行完脚本不关闭浏览器
-        4. 设置ChromeDriver路径
-        5. 初始化WebDriver实例
+    页面对象基类
+
+    继承自 BrowserInit，共享浏览器驱动实例。
+    提供常用的页面元素操作方法。
+
+    支持的定位方式：
+        - id: 通过元素 ID 定位
+        - name: 通过元素 name 属性定位
+        - class: 通过元素 class 属性定位
+        - tag: 通过 HTML 标签名定位
+        - xpath: 通过 XPath 表达式定位
+        - css: 通过 CSS 选择器定位
+        - link: 通过链接文本定位（精确匹配）
+        - plink: 通过链接文本定位（部分匹配）
     """
 
-    # def __init__(self, driver='Chrome', headless=False, sandbox=False, shm=False, detach=False):
-    #
-    #     if driver == 'Chrome':
-    #         # chrome配置项
-    #         # 初始化Chrome选项
-    #         chrome_options = Options()
-    #         if headless:
-    #             chrome_options.add_argument('--headless')
-    #         if sandbox:
-    #             chrome_options.add_argument('--no-sandbox')
-    #         if shm:
-    #             chrome_options.add_argument('--disable-dev-shm-usage')
-    #         if detach:
-    #             chrome_options.add_experimental_option('detach', True)
-    #
-    #         # 初始化Chrome选项
-    #         # chrome_options = self._configure_chrome_options(headless, sandbox, shm, detach)
-    #
-    #         # 设置Chrome浏览器二进制文件位置
-    #         chrome_options.binary_location = CHROMEBROWSER_DIR
-    #         # 初始化Chrome驱动服务
-    #         service = Service(executable_path=CHROMEDRIVER_DIR)
-    #         # 使用配置初始化WebDriver实例
-    #         self.driver = webdriver.Chrome(service=service, options=chrome_options)
-    #     elif driver == 'Firefox':
-    #         pass
-    #     elif driver == 'Edge' or driver == 'IE':
-    #         pass
-    #     else:
-    #         logger.error('不支持的浏览器')
-    #         raise Exception('不支持的浏览器')
-    #
-    #     self.wait = WebDriverWait(self.driver, 10)
-    #     # self.driver.implicit_wait = 10
-    #     # 最大化窗口
-    #     self.driver.maximize_window()
-    #     logger.info('初始化浏览器')
-    #
-    # # def __del__(self):
-    # #     self.driver.quit()
-    # #     print('关闭浏览器')
-    #
-    # # def _configure_chrome_options(self, headless, sandbox, shm, detach):
-    # #     # chrome配置项
-    # #     chrome_options = Options()
-    # #     if headless:
-    # #         chrome_options.add_argument('--headless')
-    # #     if sandbox:
-    # #         chrome_options.add_argument('--no-sandbox')
-    # #     if shm:
-    # #         chrome_options.add_argument('--disable-dev-shm-usage')
-    # #     if detach:
-    # #         chrome_options.add_experimental_option('detach', True)
-    # #     return chrome_options
-
-
-    def quit(self):
+    def quit(self) -> None:
+        """
+        关闭浏览器并结束 WebDriver 会话
+        """
         self.driver.quit()
         logger.info('关闭浏览器')
 
-    def get(self, url):
-        """打开浏览器"""
+    def get(self, url: str) -> None:
+        """
+        打开指定 URL
+
+        参数：
+            url: 要打开的网页地址
+        """
         self.driver.get(url)
         logger.info(f'打开浏览器：{url}')
 
-    def current_url(self):
-        """获取当前页面的URL"""
-        logger.info(u'获取当前网址：%s' % self.driver.current_url)
+    def current_url(self) -> str:
+        """
+        获取当前页面的 URL
+
+        返回：
+            当前页面的 URL 字符串
+        """
+        logger.info(f'获取当前网址：{self.driver.current_url}')
         return self.driver.current_url
 
     @staticmethod
-    def locator_method(locator):
+    def locator_method(locator: Tuple[str, str]) -> Tuple[str, str]:
         """
-        定位单个元素，返回WebElement对象。
-        :param locator: 元素定位元组，如(By.ID, 'element_id')
-        :return: WebElement对象
+        将定位元组转换为 Selenium 的定位方式
+
+        参数：
+            locator: 定位元组，格式为 (定位类型, 定位值)
+                    例如：('id', 'username') 或 ('xpath', '//button[@id="submit"]')
+
+        返回：
+            Selenium 定位元组 (By.XXX, value)
+
+        支持的定位类型：
+            - 'id': 元素 ID
+            - 'name': name 属性
+            - 'class': class 属性
+            - 'tag': HTML 标签名
+            - 'xpath': XPath 表达式
+            - 'css': CSS 选择器
+            - 'link': 链接文本（精确匹配）
+            - 'plink': 链接文本（部分匹配）
+
+        异常：
+            ValueError: 当定位类型不支持时抛出
         """
         key, value = locator
         if key == 'id':
             by = By.ID
-            return by, value
         elif key == 'name':
             by = By.NAME
-            # print(by)
-            return by, value
         elif key == 'class':
             by = By.CLASS_NAME
-            return by, value
         elif key == 'tag':
             by = By.TAG_NAME
-            return by, value
         elif key == 'xpath':
             by = By.XPATH
-            return by, value
         elif key == 'css':
             by = By.CSS_SELECTOR
-            return by, value
         elif key == 'link':
             by = By.LINK_TEXT
-            return by, value
         elif key == 'plink':
             by = By.PARTIAL_LINK_TEXT
-            return by, value
         else:
             logger.error(f'不支持的定位方式：{locator}')
-            # return None
+            raise ValueError(f'不支持的定位方式：{key}')
+        return by, value
 
-    def _find_element(self, locator):
+    def _find_element(self, locator: Tuple[str, str]) -> Optional[WebElement]:
         """
-        定位单个元素，返回WebElement对象。
-        :param locator: 元素定位元组，如(By.ID, 'element_id')
-        :return: WebElement对象
-        """
+        查找单个可交互的元素（带显式等待）
 
+        使用 element_to_be_clickable 等待，确保元素不仅存在于 DOM 中，
+        而且可见且可操作（如可点击、可输入）。
+
+        参数：
+            locator: 定位元组 (定位类型, 定位值)
+
+        返回：
+            找到的 WebElement 对象，若超时则返回 None
+        """
         by, value = self.locator_method(locator)
         try:
-            return self.wait.until(EC.presence_of_element_located((by, value)))
+            # element_to_be_clickable 等待元素可见且可操作
+            # 比 presence_of_element_located 更严格，避免 element not interactable 错误
+            return self.wait.until(EC.element_to_be_clickable((by, value)))
         except TimeoutException:
-            logger.error(f'元素未找到：{locator}')
+            logger.error(f'元素未找到或不可交互：{locator}')
+            return None
 
-    def _find_elements(self, locator):
-        """查找多个元素"""
+    def _find_elements(self, locator: Tuple[str, str]) -> List[WebElement]:
+        """
+        查找多个元素（带显式等待）
+
+        参数：
+            locator: 定位元组 (定位类型, 定位值)
+
+        返回：
+            找到的 WebElement 列表，若超时则返回空列表
+        """
         by, value = self.locator_method(locator)
         try:
+            # presence_of_all_elements_located 等待所有相同元素都存在于 DOM
+            # 注意：此方法不检查元素是否可见，适用于批量查找场景
             return self.wait.until(EC.presence_of_all_elements_located((by, value)))
         except TimeoutException:
             logger.error(f'元素未找到：{locator}')
+            return []
 
-    def click(self, locator):
-        """点击元素"""
-        self._find_element(locator).click()
-        logger.info(f'点击元素：{locator}')
+    def click(self, locator: Tuple[str, str]) -> None:
+        """
+        点击元素
 
-    def double_click(self, locator):
-        """双击"""
+        参数：
+            locator: 定位元组
+        """
+        element = self._find_element(locator)
+        if element:
+            element.click()
+            logger.info(f'点击元素：{locator}')
+
+    def double_click(self, locator: Tuple[str, str]) -> None:
+        """
+        双击元素
+
+        参数：
+            locator: 定位元组
+        """
         if self.is_visible(locator):
             ele = self._find_element(locator)
-            ActionChains(self.driver).double_click(ele).perform()
-        else:
-            logger.error(f'元素不可见：{locator}')
+            if ele:
+                ActionChains(self.driver).double_click(ele).perform()
 
-    def move_to_element(self, locator):
-        """鼠标指向元素"""
-        element = self._find_element(locator)
-        ActionChains(self.driver).move_to_element(element).perform()
-        logger.info(f'鼠标指向元素{locator}')
-
-    def right_click(self, locator):
-        """鼠标右击元素"""
-        element = self._find_element(locator)
-        ActionChains(self.driver).context_click(element).perform()
-        logger.info(f'元素右击：{locator}')
-
-    def drag_and_drop(self, locator, target_locator):
+    def move_to_element(self, locator: Tuple[str, str]) -> None:
         """
-        拖动一个元素到另一个元素位置
-        :param locator: 要拖动元素的定位
-        :param target_locator: 目标位置元素的定位
+        鼠标悬停到元素上
+
+        参数：
+            locator: 定位元组
+        """
+        element = self._find_element(locator)
+        if element:
+            ActionChains(self.driver).move_to_element(element).perform()
+            logger.info(f'鼠标指向元素{locator}')
+
+    def right_click(self, locator: Tuple[str, str]) -> None:
+        """
+        右键点击元素（弹出上下文菜单）
+
+        参数：
+            locator: 定位元组
+        """
+        element = self._find_element(locator)
+        if element:
+            ActionChains(self.driver).context_click(element).perform()
+            logger.info(f'元素右击：{locator}')
+
+    def drag_and_drop(self, locator: Tuple[str, str], target_locator: Tuple[str, str]) -> None:
+        """
+        拖拽元素到目标位置
+
+        参数：
+            locator: 要拖拽的元素定位
+            target_locator: 目标位置的元素定位
         """
         element = self._find_element(locator)
         target_element = self._find_element(target_locator)
-        ActionChains(self.driver).drag_and_drop(element, target_element).perform()
-        logger.info(f'把元素:{locator},拖至元素:{target_locator}')
+        if element and target_element:
+            ActionChains(self.driver).drag_and_drop(element, target_element).perform()
+            logger.info(f'把元素:{locator},拖至元素:{target_locator}')
 
-    def enter(self, locator):
-        """输入框输入内容并确认"""
-        # locator = self.locator_method(locator)
-        self._find_element(locator).send_keys(Keys.ENTER)
-        logger.info(f'输入框输入内容并确认：{locator}')
+    def enter(self, locator: Tuple[str, str]) -> None:
+        """
+        在输入框中按回车键
 
-    def input_text(self, locator, text, clear_first=True):
-        """在输入框中输入文本"""
+        参数：
+            locator: 输入框定位元组
+        """
+        element = self._find_element(locator)
+        if element:
+            element.send_keys(Keys.ENTER)
+            logger.info(f'输入框输入内容并确认：{locator}')
+
+    def input_text(self, locator: Tuple[str, str], text: str, clear_first: bool = True) -> None:
+        """
+        向输入框输入文本
+
+        参数：
+            locator: 输入框定位元组
+            text: 要输入的文本
+            clear_first: 是否先清空输入框，默认 True
+        """
         ele = self._find_element(locator)
-        if clear_first:
-            ele.clear()
-        ele.send_keys(text)
-        logger.info(f'输入文本：{text}')
+        if ele:
+            if clear_first:
+                ele.clear()
+            ele.send_keys(text)
+            logger.info(f'输入文本：{text}')
 
-    def get_text(self, locator):
-        """获取元素的文本内容"""
-        el_text = self._find_element(locator).text
-        logger.info(f'获取文本：{el_text}')
-        return el_text
+    def get_text(self, locator: Tuple[str, str]) -> str:
+        """
+        获取元素的文本内容
 
-    def is_visible(self, locator):
-        """判断元素是否可见"""
+        参数：
+            locator: 元素定位元组
+
+        返回：
+            元素的文本内容，若元素不存在则返回空字符串
+        """
+        element = self._find_element(locator)
+        if element:
+            el_text = element.text
+            logger.info(f'获取文本：{el_text}')
+            return el_text
+        return ''
+
+    def is_visible(self, locator: Tuple[str, str]) -> bool:
+        """
+        检查元素是否可见
+
+        参数：
+            locator: 元素定位元组
+
+        返回：
+            元素可见返回 True，不可见或不存在返回 False
+        """
         try:
             self.wait.until(EC.visibility_of_element_located(locator))
             logger.info(f'元素可见：{locator}')
@@ -219,42 +301,76 @@ class BasePage(BrowserInit):
             logger.info(f'元素不可见：{locator}')
             return False
 
-    def alert_text(self):
-        """获取弹框文本"""
+    def alert_text(self) -> str:
+        """
+        获取 Alert/Confirm/Prompt 弹框的文本
+
+        返回：
+            弹框中的文本内容
+        """
         alert_text = self.driver.switch_to.alert.text
         logger.info(f'获取弹框文本：{alert_text}')
         return alert_text
 
-    def alert_accept(self):
-        """确认,接受弹框"""
+    def alert_accept(self) -> None:
+        """
+        确认/接受 Alert 弹框
+        """
         logger.info('确认,接受弹框')
         self.driver.switch_to.alert.accept()
 
-    def alert_dismiss(self):
-        """取消,关闭弹框"""
+    def alert_dismiss(self) -> None:
+        """
+        取消/关闭 Alert 弹框
+        """
         logger.info('取消,关闭弹框')
         self.driver.switch_to.alert.dismiss()
 
-    def get_attribute(self, locator, attribute):
-        """获取元素的属性值"""
-        logger.info(f'获取元素的属性值：{self._find_element(locator).get_attribute(attribute)}')
-        return self._find_element(locator).get_attribute(attribute)
+    def get_attribute(self, locator: Tuple[str, str], attribute: str) -> str:
+        """
+        获取元素的属性值
 
-    def into_frame(self, locator):
-        """进入frame"""
+        参数：
+            locator: 元素定位元组
+            attribute: 属性名（如 'href', 'src', 'class' 等）
+
+        返回：
+            属性的值，若元素不存在则返回空字符串
+        """
+        element = self._find_element(locator)
+        if element:
+            attr_value = element.get_attribute(attribute)
+            logger.info(f'获取元素的属性值：{attr_value}')
+            return attr_value or ''
+        return ''
+
+    def into_frame(self, locator: Tuple[str, str]) -> None:
+        """
+        进入 iframe/frame
+
+        参数：
+            locator: iframe 定位元组
+        """
         if self.is_visible(locator):
             self.driver.switch_to.frame(self._find_element(locator))
             logger.info(f'进入frame：{locator}')
         else:
             logger.error(f'元素不可见：{locator}')
 
-    def out_frame(self):
-        """退出frame"""
+    def out_frame(self) -> None:
+        """
+        退出 iframe，回到主文档
+        """
         self.driver.switch_to.default_content()
         logger.info('退出frame')
 
-    def switch_to_window(self, window_name):
-        """切换到指定窗口"""
+    def switch_to_window(self, window_name: str) -> None:
+        """
+        切换到指定标题的窗口
+
+        参数：
+            window_name: 目标窗口的标题
+        """
         all_handles = self.driver.window_handles
         for handle in all_handles:
             self.driver.switch_to.window(handle)
@@ -262,68 +378,90 @@ class BasePage(BrowserInit):
                 logger.info(f'切换到指定窗口：{window_name}')
                 break
 
-    def execute_js(self, script):
+    def execute_js(self, script: str) -> None:
+        """
+        执行 JavaScript 代码
+
+        参数：
+            script: JavaScript 代码字符串
+        """
         self.driver.execute_script(script)
         logger.info(f'执行JS：{script}')
 
-    def scroll_element(self, locator):
+    def scroll_element(self, locator: Tuple[str, str]) -> None:
         """
-        拖动滚动条至目标元素
-        :param locator: 定位方法+定位表达式组合字符串
+        滚动页面使元素可见（将元素滚动到视口内）
+
+        参数：
+            locator: 元素定位元组
         """
         script = "return arguments[0].scrollIntoView();"
         element = self._find_element(locator)
-        self.driver.execute_script(script, element)
-        logger.info(f'滚动至元素：{locator}')
+        if element:
+            self.driver.execute_script(script, element)
+            logger.info(f'滚动至元素：{locator}')
 
-    def scroll_top(self):
+    def scroll_top(self) -> None:
         """
-        滚动至顶部
+        滚动到页面顶部
         """
         self.execute_js("window.scrollTo(document.body.scrollHeight,0)")
         logger.info('滚动至顶部')
 
-    def scroll_bottom(self):
-        """滚动至底部"""
+    def scroll_bottom(self) -> None:
+        """
+        滚动到页面底部
+        """
         self.execute_js("window.scrollTo(0,document.body.scrollHeight)")
         logger.info('滚动至底部')
 
-    def back(self):
-        """返回上一页"""
+    def back(self) -> None:
+        """
+        返回上一页（浏览器后退）
+        """
         self.driver.back()
         logger.info('返回上一页')
 
-    def forward(self):
-        """前进到下一页"""
+    def forward(self) -> None:
+        """
+        前进到下一页（浏览器前进）
+        """
         self.driver.forward()
         logger.info('前进到下一页')
 
-    def refresh(self):
-        """刷新页面"""
+    def refresh(self) -> None:
+        """
+        刷新当前页面
+        """
         self.driver.refresh()
         logger.info('刷新页面')
 
-    def screenshot(self, file_path=SCREENSHOT_DIR, info='_'):
+    def screenshot(self, file_path: str = SCREENSHOT_DIR, info: str = '_') -> None:
         """
-        截图,起名为：文件名-方法名-注释`
-        :param file_path: 保存路径
-        :param info: 截图说明
-        """
+        截取当前页面截图并保存
 
+        参数：
+            file_path: 截图保存目录，默认为 SCREENSHOT_DIR
+            info: 附加信息（用于文件名），默认为 '_'
+
+        截图文件名格式：
+            {类名}@{测试方法名}{时间戳}.png
+            例如：LoginPage@test_login_2024-08-19_14-30-25.png
+        """
         try:
-
             classname = self.__class__.__name__
-            # 获取方法名称
+            # 获取调用者的测试方法名
             test_case_name = inspect.stack()[1][3]
             test_case_name = test_case_name.replace('<', '').replace('>', '')
             print(test_case_name)
-            # 确保文件路径存在，如果不存在，则创建
+
+            # 确保目录存在
             if not os.path.exists(file_path):
                 os.makedirs(file_path)
-            # 设置保存名称格式
+
+            # 生成截图文件名
             file_name = f"{classname}@{test_case_name}{time.strftime('%Y-%m-%d_%H-%M-%S')}.png"
-            filepath =os.path.join(file_path, file_name)
-            # 截图
+            filepath = os.path.join(file_path, file_name)
             self.driver.save_screenshot(filepath)
             logger.info(f'截图保存路径：{filepath}')
         except OSError as e:
@@ -333,31 +471,25 @@ class BasePage(BrowserInit):
 
 
 if __name__ == '__main__':
-
-    # 元素定位locator
-    input_box_locator = ('name', 'wd')
+    # 测试代码：验证页面操作功能
+    input_box_locator = ('id', 'chat-textarea')
     input_box_value = 'CSDN'
 
-    # 初始化浏览器
     driver = BasePage()
     try:
-        # 打开一个网站
         driver.get('https://www.baidu.com')
         driver.input_text(input_box_locator, input_box_value)
         print(input_box_locator)
         time.sleep(3)
-        # 找到搜索框，输入 'CSDN' 后回车搜索
         driver.enter(input_box_locator)
         time.sleep(2)
         driver.screenshot()
-        # 设置强制等待时间
         time.sleep(2)
-        print('结束')
+        print('测试完成')
 
     except NoSuchElementException as e:
-        print(f"error元素未找到哦:{e}")
+        print(f"错误：元素未找到 - {e}")
     except Exception as e:
-        print(f"error:{e}", str(e))
+        print(f"错误：{e}")
     finally:
-        # 完成后关闭浏览器
         driver.quit()

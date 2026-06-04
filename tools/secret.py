@@ -255,7 +255,6 @@ if __name__ == '__main__':
     LKg0IrPbZiJ0LboIGO9LqwV4W25H8iwKrsGnApjVURqBBup01srYIN2aDF6f1FEx
     KCdBMN7cY0eARKs6uixNkt4=
     -----END PRIVATE KEY-----"""
-
     # ---------------------------------
 
     """RSASecret2 示例"""
@@ -284,7 +283,6 @@ if __name__ == '__main__':
     is_verify = mrsa.verify(data="call me dada", signature=sign_data)
     print("签名：\n", sign_data)
     print("验签：\n", is_verify)
-
     # ---------------------------------
 
     """AESSecret 示例用法"""

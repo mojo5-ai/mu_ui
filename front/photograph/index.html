@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 页面元数据配置 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="摄影师作品集 - 用镜头记录美好瞬间">
+
+    <!-- 页面标题 -->
+    <title>光影画廊 | 摄影作品集</title>
+
+    <!-- 引入字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- 引入样式文件 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- 雨滴容器（亮色主题显示） -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar">
+        <!-- 网站Logo -->
+        <a href="index.html" class="logo">光影画廊</a>
+
+        <!-- 导航链接 -->
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">作品集</a></li>
+            <li><a href="profile.html">关于我</a></li>
+        </ul>
+
+        <!-- 主题切换按钮 -->
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+            🌙
+        </button>
+    </nav>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <main class="container">
+        <!-- 页面标题 -->
+        <h1 class="page-title">摄影作品集</h1>
+
+        <!-- ==================== 筛选器区域 ==================== -->
+        <section class="filters glass">
+            <!-- 按时间筛选 -->
+            <div class="filter-group">
+                <label class="filter-label" for="filterYear">📅 时间</label>
+                <select class="filter-select" id="filterYear">
+                    <option value="">全部年份</option>
+                    <option value="2024">2024年</option>
+                    <option value="2023">2023年</option>
+                    <option value="2022">2022年</option>
+                    <option value="2021">2021年</option>
+                </select>
+            </div>
+
+            <!-- 按名称筛选 -->
+            <div class="filter-group">
+                <label class="filter-label" for="filterName">📷 作品</label>
+                <select class="filter-select" id="filterName">
+                    <option value="">全部作品</option>
+                    <option value="都市">都市风光</option>
+                    <option value="自然">自然风景</option>
+                    <option value="人像">人像摄影</option>
+                    <option value="建筑">建筑摄影</option>
+                </select>
+            </div>
+
+            <!-- 按地点筛选 -->
+            <div class="filter-group">
+                <label class="filter-label" for="filterLocation">📍 地点</label>
+                <select class="filter-select" id="filterLocation">
+                    <option value="">全部地点</option>
+                    <option value="上海">上海</option>
+                    <option value="杭州">杭州</option>
+                    <option value="成都">成都</option>
+                    <option value="西安">西安</option>
+                    <option value="北京">北京</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- ==================== 作品展示网格 ==================== -->
+        <section class="works-grid" id="worksGrid">
+            <!-- 作品卡片1：都市 -->
+            <article class="work-card glass" data-year="2024" data-name="都市" data-location="上海">
+                <a href="detail.html?id=1">
+                    <img src="https://picsum.photos/800/600?random=1"
+                         alt="上海外滩夜景"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">上海外滩夜景</h3>
+                        <div class="work-meta">
+                            <span>📅 2024</span>
+                            <span>📍 上海</span>
+                            <span>📷 都市</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 作品卡片2：自然 -->
+            <article class="work-card glass" data-year="2024" data-name="自然" data-location="杭州">
+                <a href="detail.html?id=2">
+                    <img src="https://picsum.photos/800/600?random=2"
+                         alt="西湖日出"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">西湖日出</h3>
+                        <div class="work-meta">
+                            <span>📅 2024</span>
+                            <span>📍 杭州</span>
+                            <span>📷 自然</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 作品卡片3：人像 -->
+            <article class="work-card glass" data-year="2023" data-name="人像" data-location="成都">
+                <a href="detail.html?id=3">
+                    <img src="https://picsum.photos/800/600?random=3"
+                         alt="成都茶馆人物"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">成都茶馆人物</h3>
+                        <div class="work-meta">
+                            <span>📅 2023</span>
+                            <span>📍 成都</span>
+                            <span>📷 人像</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 作品卡片4：建筑 -->
+            <article class="work-card glass" data-year="2023" data-name="建筑" data-location="西安">
+                <a href="detail.html?id=4">
+                    <img src="https://picsum.photos/800/600?random=4"
+                         alt="西安钟楼"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">西安钟楼</h3>
+                        <div class="work-meta">
+                            <span>📅 2023</span>
+                            <span>📍 西安</span>
+                            <span>📷 建筑</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 作品卡片5：都市 -->
+            <article class="work-card glass" data-year="2022" data-name="都市" data-location="北京">
+                <a href="detail.html?id=5">
+                    <img src="https://picsum.photos/800/600?random=5"
+                         alt="北京CBD"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">北京CBD</h3>
+                        <div class="work-meta">
+                            <span>📅 2022</span>
+                            <span>📍 北京</span>
+                            <span>📷 都市</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 作品卡片6：自然 -->
+            <article class="work-card glass" data-year="2022" data-name="自然" data-location="杭州">
+                <a href="detail.html?id=6">
+                    <img src="https://picsum.photos/800/600?random=6"
+                         alt="灵隐寺秋色"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">灵隐寺秋色</h3>
+                        <div class="work-meta">
+                            <span>📅 2022</span>
+                            <span>📍 杭州</span>
+                            <span>📷 自然</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 作品卡片7：人像 -->
+            <article class="work-card glass" data-year="2021" data-name="人像" data-location="上海">
+                <a href="detail.html?id=7">
+                    <img src="https://picsum.photos/800/600?random=7"
+                         alt="上海老弄堂"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">上海老弄堂</h3>
+                        <div class="work-meta">
+                            <span>📅 2021</span>
+                            <span>📍 上海</span>
+                            <span>📷 人像</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- 作品卡片8：建筑 -->
+            <article class="work-card glass" data-year="2021" data-name="建筑" data-location="西安">
+                <a href="detail.html?id=8">
+                    <img src="https://picsum.photos/800/600?random=8"
+                         alt="大雁塔"
+                         class="lazy-image"
+                         loading="lazy">
+                    <div class="work-info">
+                        <h3 class="work-title">大雁塔</h3>
+                        <div class="work-meta">
+                            <span>📅 2021</span>
+                            <span>📍 西安</span>
+                            <span>📷 建筑</span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+        </section>
+
+        <!-- ==================== 中国地图区域 ==================== -->
+        <section class="map-section glass">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 1.5rem;">📍 作品地点</h2>
+            <div class="map-container">
+                <!-- 中国地图SVG（简化版轮廓） -->
+                <svg class="china-map" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 地图轮廓（简化版中国地图） -->
+                    <path d="M150,100 L200,80 L280,90 L350,70 L420,90 L480,120 L520,180
+                             L500,250 L480,320 L450,380 L400,420 L350,450
+                             L300,430 L250,400 L200,350 L150,300 L120,250
+                             L100,200 L120,150 Z"
+                          fill="var(--bg-glass)"
+                          stroke="var(--border-color)"
+                          stroke-width="2"/>
+
+                    <!-- 地图省份分隔线（简化） -->
+                    <path d="M200,200 L350,200 M280,100 L280,350"
+                          stroke="var(--border-color)"
+                          stroke-width="1"
+                          stroke-dasharray="5,5"/>
+                </svg>
+
+                <!-- 地理位置标记点 -->
+                <!-- 上海 -->
+                <div class="map-point" data-location="shanghai" data-id="1"></div>
+                <div class="location-popup" style="top: 50%; left: 70%;">
+                    <h4 class="popup-title">上海</h4>
+                    <p class="popup-info">外滩夜景 · 老弄堂</p>
+                    <a href="detail.html?id=1" class="back-button" style="margin-top: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.8rem;">查看作品 →</a>
+                </div>
+
+                <!-- 杭州 -->
+                <div class="map-point" data-location="hangzhou" data-id="2"></div>
+                <div class="location-popup" style="top: 53%; left: 65%;">
+                    <h4 class="popup-title">杭州</h4>
+                    <p class="popup-info">西湖日出 · 灵隐寺</p>
+                    <a href="detail.html?id=2" class="back-button" style="margin-top: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.8rem;">查看作品 →</a>
+                </div>
+
+                <!-- 成都 -->
+                <div class="map-point" data-location="chengdu" data-id="3"></div>
+                <div class="location-popup" style="top: 42%; left: 25%;">
+                    <h4 class="popup-title">成都</h4>
+                    <p class="popup-info">茶馆人物</p>
+                    <a href="detail.html?id=3" class="back-button" style="margin-top: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.8rem;">查看作品 →</a>
+                </div>
+
+                <!-- 西安 -->
+                <div class="map-point" data-location="xian" data-id="4"></div>
+                <div class="location-popup" style="top: 38%; left: 43%;">
+                    <h4 class="popup-title">西安</h4>
+                    <p class="popup-info">钟楼 · 大雁塔</p>
+                    <a href="detail.html?id=4" class="back-button" style="margin-top: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.8rem;">查看作品 →</a>
+                </div>
+
+                <!-- 北京 -->
+                <div class="map-point" data-location="beijing" data-id="5"></div>
+                <div class="location-popup" style="top: 25%; left: 50%;">
+                    <h4 class="popup-title">北京</h4>
+                    <p class="popup-info">CBD</p>
+                    <a href="detail.html?id=5" class="back-button" style="margin-top: 0.5rem; padding: 0.4rem 0.8rem; font-size: 0.8rem;">查看作品 →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+        <p>© 2024 光影画廊 | 用镜头记录美好瞬间</p>
+    </footer>
+
+    <!-- ==================== 脚本文件 ==================== -->
+    <script src="js/rainEffect.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

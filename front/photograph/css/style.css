@@ -1,0 +1,860 @@
+/**
+ * 摄影作品集 - 主样式文件
+ *
+ * 主题：暗色马卡龙 / 亮色莫奈
+ * 效果：半透明磨砂玻璃、雨滴动画
+ */
+
+/* ============================================
+   1. CSS 变量定义（主题配置）
+   ============================================ */
+:root {
+    /* 暗色主题（默认）- 马卡龙色系 */
+    --bg-primary: #1a1a2e;           /* 深蓝黑背景 */
+    --bg-secondary: #16213e;         /* 深蓝背景 */
+    --bg-glass: rgba(255, 255, 255, 0.08);  /* 磨砂玻璃背景 */
+    --text-primary: #ffffff;          /* 主文字白色 */
+    --text-secondary: #a0a0a0;        /* 次要文字灰色 */
+    --accent-mint: #a8e6cf;           /* 薄荷绿 */
+    --accent-pink: #ffb7b2;          /* 樱花粉 */
+    --accent-yellow: #ffd3b6;        /* 奶油黄 */
+    --accent-blue: #a8d8ea;           /* 天蓝 */
+    --accent-purple: #c3aed6;         /* 淡紫 */
+    --shadow: rgba(0, 0, 0, 0.3);    /* 阴影颜色 */
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 亮色主题 - 莫奈低饱和度色系 */
+[data-theme="light"] {
+    --bg-primary: #e8e4e1;           /* 暖灰白背景 */
+    --bg-secondary: #d4cfc7;          /* 浅褐灰背景 */
+    --bg-glass: rgba(255, 255, 255, 0.6);  /* 半透明玻璃 */
+    --text-primary: #2d3436;          /* 深灰文字 */
+    --text-secondary: #636e72;        /* 中灰文字 */
+    --accent-mint: #a8c8b8;           /* 莫奈绿 */
+    --accent-pink: #d4a5a5;          /* 莫奈粉 */
+    --accent-yellow: #d4c4a8;         /* 莫奈黄 */
+    --accent-blue: #a8b8c8;           /* 莫奈蓝 */
+    --accent-purple: #b8a8c8;         /* 莫奈紫 */
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   2. 基础重置与全局样式
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;  /* 平滑滚动 */
+}
+
+body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);  /* 使用主题背景色 */
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+a {
+    text-decoration: none;  /* 移除链接下划线 */
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+/* ============================================
+   3. 磨砂玻璃效果
+   ============================================ */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);       /* 背景模糊效果 */
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;             /* 圆角边框 */
+    box-shadow: 0 8px 32px var(--shadow);
+}
+
+.glass-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+}
+
+/* ============================================
+   4. 导航栏样式
+   ============================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-mint), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-primary);
+}
+
+/* 导航链接下划线动画 */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-mint), var(--accent-pink));
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* 主题切换按钮 */
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--accent-mint);
+    border-color: var(--accent-mint);
+    color: var(--bg-primary);
+}
+
+/* ============================================
+   5. 页面容器与布局
+   ============================================ */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 6rem 2rem 2rem;
+}
+
+.page {
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+/* 页面标题 */
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, var(--accent-mint), var(--accent-blue), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   6. 筛选器样式
+   ============================================ */
+.filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.filter-select {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-select:hover,
+.filter-select:focus {
+    border-color: var(--accent-mint);
+    outline: none;
+}
+
+.filter-select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   7. 作品卡片网格
+   ============================================ */
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.work-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px var(--shadow);
+}
+
+.work-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.work-card:hover img {
+    transform: scale(1.1);
+}
+
+.work-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+}
+
+.work-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.work-meta {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.work-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* ============================================
+   8. 中国地图容器
+   ============================================ */
+.map-section {
+    margin: 4rem 0;
+    padding: 2rem;
+}
+
+.map-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--bg-glass);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.china-map {
+    width: 100%;
+    height: auto;
+}
+
+/* 地图上的位置标记点 */
+.map-point {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-pink);
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    animation: pulse 2s infinite;  /* 脉动动画 */
+    transition: transform 0.3s ease;
+}
+
+.map-point:hover {
+    transform: scale(1.5);
+    animation: none;
+}
+
+/* 标记点位置（示例，需要根据实际图片调整） */
+.map-point[data-location="shanghai"] { top: 55%; left: 75%; }
+.map-point[data-location="hangzhou"] { top: 58%; left: 70%; }
+.map-point[data-location="chengdu"] { top: 45%; left: 30%; }
+.map-point[data-location="xian"] { top: 42%; left: 48%; }
+.map-point[data-location="beijing"] { top: 30%; left: 55%; }
+
+/* 位置标记动画 */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 183, 178, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(255, 183, 178, 0);
+    }
+}
+
+/* 位置信息弹窗 */
+.location-popup {
+    position: absolute;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.map-point:hover + .location-popup,
+.location-popup:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.popup-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--accent-mint);
+}
+
+.popup-info {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   9. 详情页样式
+   ============================================ */
+.detail-hero {
+    position: relative;
+    height: 70vh;
+    overflow: hidden;
+    margin-top: -80px;
+}
+
+.detail-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 50%, var(--bg-primary));
+}
+
+.detail-content {
+    position: relative;
+    margin-top: -150px;
+    padding: 0 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.detail-header {
+    margin-bottom: 2rem;
+}
+
+.detail-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--text-primary), var(--accent-mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.detail-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+
+.detail-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.detail-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    color: var(--text-secondary);
+}
+
+/* 场景截图画廊 */
+.screenshot-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.screenshot-item {
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.screenshot-item:hover {
+    transform: scale(1.02);
+}
+
+.screenshot-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* 返回按钮 */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+}
+
+.back-button:hover {
+    background: var(--accent-mint);
+    color: var(--bg-primary);
+    transform: translateX(-5px);
+}
+
+/* ============================================
+   10. 个人信息页样式
+   ============================================ */
+.profile-header {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem;
+    margin-bottom: 3rem;
+}
+
+.profile-avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent-mint);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.profile-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.profile-info p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.profile-tagline {
+    font-size: 1.2rem;
+    color: var(--accent-pink);
+    font-style: italic;
+}
+
+/* 成就时间线 */
+.achievements-section {
+    padding: 2rem 0;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--accent-mint);
+}
+
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--accent-mint), var(--accent-pink), var(--accent-yellow));
+}
+
+.timeline-item {
+    position: relative;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 1.5rem;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-mint);
+    border-radius: 50%;
+    border: 3px solid var(--bg-primary);
+}
+
+.timeline-year {
+    font-size: 0.85rem;
+    color: var(--accent-pink);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* 项目概述卡片 */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 0;
+}
+
+.project-card {
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--accent-yellow);
+}
+
+.project-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* 联系方式 */
+.contact-section {
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+    background: var(--accent-mint);
+    color: var(--bg-primary);
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   11. 雨滴动画效果（亮色主题专用）
+   ============================================ */
+.rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;  /* 不阻挡点击 */
+    z-index: 0;
+    overflow: hidden;
+}
+
+.raindrop {
+    position: absolute;
+    top: -100px;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(transparent, rgba(150, 180, 200, 0.4));
+    border-radius: 0 0 50% 50%;
+    animation: rainfall linear infinite;
+}
+
+/* 雨滴下落动画 */
+@keyframes rainfall {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* 玻璃上的水痕效果 */
+.glass-trace {
+    position: absolute;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ============================================
+   12. 响应式设计
+   ============================================ */
+@media (max-width: 1024px) {
+    .works-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+
+    .nav-links {
+        display: none;  /* 移动端隐藏导航，可扩展为汉堡菜单 */
+    }
+
+    .container {
+        padding: 5rem 1rem 1rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-select {
+        width: 100%;
+    }
+
+    .works-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-title {
+        font-size: 2rem;
+    }
+
+    .detail-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* ============================================
+   13. 滚动条美化
+   ============================================ */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-mint);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-pink);
+}
+
+/* ============================================
+   14. 加载动画
+   ============================================ */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--bg-glass);
+    border-top-color: var(--accent-mint);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   15. 图片懒加载样式
+   ============================================ */
+.lazy-image {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.lazy-image.loaded {
+    opacity: 1;
+}
+
+/* 占位符背景 */
+.lazy-image:not(.loaded) {
+    background: linear-gradient(90deg,
+        var(--bg-secondary) 25%,
+        var(--bg-glass) 50%,
+        var(--bg-secondary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
