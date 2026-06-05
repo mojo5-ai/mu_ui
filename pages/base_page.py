@@ -37,6 +37,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common import NoSuchElementException, TimeoutException
 from selenium.webdriver import Keys, ActionChains
 from selenium.webdriver.remote.webelement import WebElement
+from selenium.webdriver.remote.webdriver import WebDriver
 
 from common.browser_init import BrowserInit
 from common.paths import SCREENSHOT_DIR
@@ -87,6 +88,75 @@ class BasePage(BrowserInit):
         """
         logger.info(f'获取当前网址：{self.driver.current_url}')
         return self.driver.current_url
+
+    def wait_url_change(self, old_url: str, timeout: int = 10) -> bool:
+        """
+        显式等待 URL 发生变化
+
+        用于替代 time.sleep(2)，等待登录/跳转完成。
+        在多线程/慢网络环境下，比固定 sleep 更稳定。
+
+        参数：
+            old_url: 跳转前的 URL，函数会等待 URL 不等于该值
+            timeout: 等待超时时间（秒），默认 10 秒
+
+        返回：
+            True  - URL 发生变化（跳转完成）
+            False - 超时 URL 仍未变化
+        """
+        try:
+            from selenium.webdriver.support.ui import WebDriverWait
+            WebDriverWait(self.driver, timeout).until(EC.url_changes(old_url))
+            logger.info(f'URL 已变化：{old_url} -> {self.driver.current_url}')
+            return True
+        except TimeoutException:
+            logger.error(f'等待 URL 变化超时（{timeout}s），当前 URL: {self.driver.current_url}')
+            return False
+
+    def wait_url_contains(self, keyword: str, timeout: int = 10) -> bool:
+        """
+        显式等待 URL 包含指定关键字
+
+        适用于登录后等待跳转到特定路径（如 /home、/dashboard）。
+
+        参数：
+            keyword: URL 中需要包含的关键字
+            timeout: 等待超时时间（秒），默认 10 秒
+
+        返回：
+            True  - URL 包含关键字
+            False - 超时仍未包含
+        """
+        try:
+            from selenium.webdriver.support.ui import WebDriverWait
+            WebDriverWait(self.driver, timeout).until(EC.url_contains(keyword))
+            logger.info(f'URL 已包含关键字 [{keyword}]: {self.driver.current_url}')
+            return True
+        except TimeoutException:
+            logger.error(f'等待 URL 包含 [{keyword}] 超时（{timeout}s），当前 URL: {self.driver.current_url}')
+            return False
+
+    def wait_element_visible(self, locator: Tuple[str, str], timeout: int = 10):
+        """
+        显式等待元素可见
+
+        参数：
+            locator: 元素定位元组
+            timeout: 等待超时时间（秒）
+
+        返回：
+            元素可见时返回 WebElement，超时返回 None
+        """
+        try:
+            from selenium.webdriver.support.ui import WebDriverWait
+            element = WebDriverWait(self.driver, timeout).until(
+                EC.visibility_of_element_located(locator)
+            )
+            logger.info(f'元素已可见：{locator}')
+            return element
+        except TimeoutException:
+            logger.error(f'等待元素可见超时（{timeout}s）：{locator}')
+            return None
 
     @staticmethod
     def locator_method(locator: Tuple[str, str]) -> Tuple[str, str]:
